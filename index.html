@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moon Mail · Learn math and coding with puzzles</title>
+  <meta name="description" content="Play 18 math and coding puzzles in your browser. Sort packages on the Moon, explore arrays, map and reduce, and see your solution in JavaScript.">
+  <meta name="theme-color" content="#091b46">
+  <link rel="canonical" href="https://moon-mail.info/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Moon Mail · Math &amp; Coding">
+  <meta property="og:description" content="Can you ship exactly 14 kg? Help the lunar post office with 18 playable puzzles.">
+  <meta property="og:url" content="https://moon-mail.info/">
+  <meta property="og:image" content="https://moon-mail.info/moon.webp">
+  <meta property="og:image:alt" content="The Moon Mail robot holds a package at the lunar post office.">
+  <link rel="icon" href="icon.png">
+  <link rel="preload" href="Nunito-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#how-to-play">Skip to instructions</a>
+  <div class="sky">
+    <header class="site-head wrap">
+      <a class="brand" href="./" aria-current="page"><img width="44" height="44" src="icon.png" alt="">Moon Mail</a>
+      <nav aria-label="Main">
+        <a href="#how-to-play">How to play</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero wrap" aria-labelledby="title">
+        <div class="intro">
+          <svg class="orbit" viewBox="0 0 296 98" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="sunlight" cx=".73" cy=".25" r=".78">
+                <stop stop-color="#fff8ca"/><stop offset=".45" stop-color="#ffbd86"/>
+                <stop offset=".78" stop-color="#cc829c"/><stop offset="1" stop-color="#6963b9"/>
+              </radialGradient>
+              <linearGradient id="band" x1="0" x2="1" y1="1" y2="0">
+                <stop stop-color="#6966cd"/><stop offset=".62" stop-color="#ffd299"/><stop offset="1" stop-color="#fff5d4"/>
+              </linearGradient>
+              <clipPath id="planet"><circle r="35"/></clipPath>
+              <path id="glint" d="M0-12C1-3 2-2 10 0 2 1 1 3 0 12-1 3-2 1-10 0-2-2-1-3 0-12" fill="currentColor"/>
+            </defs>
+            <path d="M88 44C152-18 233 49 188 59S188-2 253 19" stroke="#92caff" stroke-width="2.3" stroke-dasharray="4 7" stroke-linecap="round"/>
+            <g transform="translate(68 52) rotate(-21)">
+              <ellipse rx="62" ry="10" stroke="url(#band)" stroke-width="6"/>
+              <circle r="35" fill="url(#sunlight)"/>
+              <g clip-path="url(#planet)" stroke="#fff0c1" stroke-width="4" opacity=".3">
+                <path d="M-34-21Q3-17 32-21M-38-13Q0-9 37-13M-38 20Q0 24 38 20"/>
+                <path d="M-37 1Q0 6 37 1M-29 27Q0 31 29 27" stroke-width="2"/>
+              </g>
+              <path d="M-62 0a62 10 0 0 0 124 0" stroke="url(#band)" stroke-width="6"/>
+              <path d="M-67 0a67 15 0 0 0 134 0" stroke="url(#band)" stroke-width="1.4"/>
+            </g>
+            <g transform="translate(271 24) rotate(19)">
+              <rect x="-17" y="-12" width="34" height="24" rx="4" fill="#fff3d4" stroke="#ffbc57" stroke-width="3"/>
+              <path d="m-16-9 13 10q3 2 6 0l13-10" stroke="#e98035" stroke-width="3"/>
+            </g>
+            <use href="#glint" x="16" y="27" color="#ffdc69"/>
+            <use href="#glint" x="136" y="63" color="#fff5da"/>
+            <use href="#glint" transform="translate(237 52) scale(.6)" color="#ffd15f"/>
+          </svg>
+          <h1 id="title">Sort the mail.<br><em>Learn to code.</em></h1>
+          <p>Every package is a number. Use simple math to program the conveyor belt and help a little robot deliver mail on the Moon.</p>
+          <div class="actions">
+            <a class="button" href="demo.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4q0-3 3-1.4l13 7.5q3 1.9 0 3.8L8 21.4Q5 23 5 20Z"/></svg>
+              Play demo
+            </a>
+            <a class="learn" href="#how-to-play">How to play <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="caption">18 puzzles in your browser · 54 on iPhone</p>
+        </div>
+        <div class="preview" id="demo">
+          <iframe src="demo.html" title="Play the Moon Mail browser demo with 18 deliveries" width="380" height="690"></iframe>
+        </div>
+      </section>
+      <section class="lesson" id="how-to-play" aria-labelledby="how">
+        <div class="wrap">
+          <div class="screens">
+            <img src="heaviest-parcel.png" width="354" height="770" alt="Delivery 20 marks the largest label with a crown." loading="lazy">
+            <img src="receipt.png" width="356" height="770" alt="First delivery receipt showing the original four labels, each new label and the running total." loading="lazy">
+          </div>
+          <div class="steps">
+            <p class="kicker">How to play</p>
+            <h2 id="how">Can you ship <em>14 kg?</em></h2>
+            <p>Read the packages from left to right. Their numbers form an <strong>array</strong>, the ordered list <bdi>[1, 2, 3, 4]</bdi>. Together they weigh 10 kg.</p>
+            <ol>
+              <li><h3>Map changes every label</h3>
+                <p>Tap the yellow card to choose <strong>Add 1 to each</strong>. Every package keeps its place. The new array is <bdi>[2, 3, 4, 5]</bdi>.</p></li>
+              <li><h3>Reduce finds one answer</h3>
+                <p>Tap <strong>Run belt</strong>. The purple card starts at zero and adds each label in order. The total climbs from 2 to 5 to 9 to 14 kg.</p></li>
+              <li><h3>See your program</h3>
+                <p>Check the receipt, then tap <strong>See the code</strong> to read the JavaScript behind your run. Try doubling each label. What changes?</p></li>
+            </ol>
+            <a class="learn" href="demo.html">Try the first delivery <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="launch wrap" aria-labelledby="launch">
+        <img src="icon.png" width="86" height="86" loading="lazy" alt="">
+        <h2 id="launch">All 54 deliveries on iPhone</h2>
+        <p>Practice software engineering one puzzle at a time. Combine up to three map rules, find the heaviest parcel and crack dispatch codes. Step through each calculation to see why the order matters.</p>
+        <a class="store" href="https://apps.apple.com/app/id6854273080">
+          <svg viewBox="0 0 28 38" aria-hidden="true"><rect x="3" y="2" width="22" height="34" rx="5"/><path d="M11 6h6m-6 26h6"/></svg>
+          <span>Coming soon to the <strong>App Store</strong></span>
+        </a>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot wrap">
+    <span>© 2026 Bradley Barrows</span>
+    <nav aria-label="Footer"><a href="./">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+  </footer>
+</body>
+</html>

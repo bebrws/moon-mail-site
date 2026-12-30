@@ -1,0 +1,213 @@
+@font-face {
+  font-family: Nunito;
+  src: url("Nunito-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --night: #071736;
+  --paper: #fff8e7;
+  --ice: #d7eaff;
+  --gold: #ffcd5b;
+  --line: #89b5ff3d;
+  --round: Nunito, ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  background: var(--night);
+  color: var(--paper);
+  font: 700 100%/1.5 var(--round);
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body, p, h1, h2, h3 { margin: 0 }
+img, svg, iframe { display: block; max-width: 100% }
+a { color: #94eaff; text-underline-offset: .22em; touch-action: manipulation }
+a:hover, a[aria-current="page"]:not(.brand) { color: var(--gold) }
+:focus-visible { outline: 3px solid #89ffef; outline-offset: .3rem; border-radius: .35rem }
+.skip { position: fixed; z-index: 2; top: 1rem; left: 1rem; padding: .6rem 1rem; background: var(--night) }
+.skip:not(:focus) { transform: translateY(-180%) }
+.wrap { width: min(88%, 71rem); margin-inline: auto }
+.site-head, .site-foot, .brand, nav, .actions, .button, .learn, .store {
+  display: flex; align-items: center;
+}
+.site-head, .site-foot { justify-content: space-between; gap: 1rem; flex-wrap: wrap }
+.site-head { min-height: var(--head, 5.4rem); position: relative; z-index: 1 }
+.brand, nav a, .learn, .store { text-decoration: none; color: var(--paper) }
+.brand { gap: .7rem; font-size: 1.85rem; letter-spacing: -.05em; font-style: italic; white-space: nowrap; -webkit-text-stroke: .035em; text-shadow: 0 .09em #071638 }
+.brand img { filter: drop-shadow(0 3px 3px #00133080); transform: rotate(-7deg) }
+nav { gap: clamp(1.25rem, 3.5vw, 3rem); font-size: 1.06rem }
+nav a { padding-block: .75rem }
+nav a:hover, nav a[aria-current], .learn:hover { text-decoration: underline }
+.site-foot { border-top: 1px solid var(--line); padding: 1.7rem 0 2.2rem; color: #b3cdeb }
+.site-foot nav { font-size: 1rem }
+h1, h2, h3 { font-weight: 700; line-height: 1.08; letter-spacing: -.045em; -webkit-text-stroke: .022em; text-wrap: balance }
+h2 { font-size: clamp(2.1rem, 3.8vw, 3.3rem) }
+em { color: var(--gold) }
+
+/* The little streaks and points of light sit behind the copy and the game. */
+.sky, .interior { --head: clamp(4.8rem, 10svh, 6.25rem); position: relative; isolation: isolate }
+.sky::before, .interior::before, .sky::after, .interior::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: min(100%, 67rem); z-index: -1; pointer-events: none;
+}
+.sky::before, .interior::before {
+  background:
+    radial-gradient(ellipse at 76% 36%, #3479cba8 0%, transparent 41%),
+    radial-gradient(ellipse at 4% 49%, #4544b44a 0%, transparent 41%),
+    linear-gradient(#08183f, #103774 46%, var(--night) 96%);
+}
+.sky::after, .interior::after {
+  background:
+    radial-gradient(circle at 15% 18%, #fffbd7 1px, #f5e5bf55 1.4px, transparent 3px) 0 0/309px 247px,
+    radial-gradient(circle at 78% 75%, #a7d3ffad 1px, transparent 1.8px) 0 0/157px 185px,
+    radial-gradient(circle at 12% 67%, #afe0ff82 .7px, transparent 1.6px) 0 0/121px 141px,
+    radial-gradient(circle at 95% 88%, #d9eaff50 .8px, transparent 1.3px) 0 0/87px 76px;
+  mask-image: linear-gradient(#000 0%, #0009 49%, transparent 92%);
+}
+.hero {
+  width: min(84%, 67rem); display: grid; grid-template-columns: 1.3fr 1fr;
+  align-items: center; gap: 5%; padding: 1rem 0 clamp(3rem, 7svh, 6rem);
+}
+.intro { padding: 1rem 0 2rem }
+.orbit { width: clamp(12rem, 19vw, 17rem); margin: 0 0 .9rem -.5rem; filter: drop-shadow(0 5px 10px #030e4738) }
+.intro h1 {
+  font-size: clamp(3rem, 6vw, 5.4rem);
+  -webkit-text-stroke: .042em; text-shadow: 0 .06em #07183f, 0 .1em .2em #010c3340;
+  line-height: 1.05;
+}
+.intro em {
+  display: inline-block; padding-right: .1em;
+  text-shadow: 0 .025em #fbac41, 0 .052em #ad551c, 0 .09em #07183f;
+}
+.intro p { max-width: 22em; font-size: clamp(1.18rem, 1.72vw, 1.45rem); line-height: 1.44; color: var(--ice); margin: 1.5rem 0 2rem; text-wrap: pretty }
+.actions { gap: clamp(1.3rem, 2.5vw, 2.3rem); flex-wrap: wrap }
+.button {
+  display: inline-flex; justify-content: center; gap: .52em; font-size: 1.24rem; line-height: 1.2;
+  padding: .85em 1.42em; color: #2c1d29; border-radius: 4rem; text-decoration: none;
+  background: linear-gradient(#ffe492 0%, #ffcc55 43%, #ffa62c 99%); border: 2px solid #fff1b0;
+  box-shadow: 0 4px #ce5d13, 0 7px 0 #071941, 0 10px 19px #02123977;
+  -webkit-text-stroke: .025em; transition: transform .16s, filter .16s;
+}
+.button:hover { color: #29182a; transform: translateY(-2px); filter: brightness(1.08) }
+.button:active { transform: translateY(3px) }
+.button svg { width: 1.08em; fill: currentColor }
+.learn { width: fit-content; gap: .5em; line-height: 1.2; font-size: 1.1rem; padding-block: .7rem }
+.learn span { font: 700 1.1em/1 system-ui, sans-serif }
+.intro .caption { margin: 1.55rem 0 0; font-size: 1rem; color: #b8d8ff; max-width: none }
+.preview {
+  justify-self: center; position: relative; width: min(100%, 25rem, max(22rem, 47svh));
+  padding: 7px; border-radius: 2.6rem;
+  background: linear-gradient(145deg, #bcdeff, #4b79a3 17%, #182e5d 37%, #a2cdff 68%, #49688e 88%);
+  box-shadow: 0 0 0 2px #0b1e42, 0 12px 0 -3px #061331, 0 35px 48px #040c30a6, 0 0 90px #236fce77;
+}
+.preview iframe {
+  display: block; border: 0; width: 100%; border-radius: 2.2rem; background: #0e2c5e;
+  height: clamp(656px, calc(100svh - var(--head) - 54px), 754px);
+}
+@media (max-height: 780px) and (min-width: 801px) {
+  .preview { max-width: 21.5rem }
+  .preview iframe { height: 656px }
+}
+
+/* The first delivery, with two examples from the iPhone game. */
+.lesson { padding: clamp(3rem, 7vw, 6.5rem) 0 }
+.lesson .wrap { display: grid; grid-template-columns: 1fr 1.08fr; gap: 8%; align-items: center }
+.screens { position: relative; width: min(100%, 31rem); aspect-ratio: .85; margin: auto }
+.screens img {
+  width: 51%; height: auto; position: absolute; border-radius: 15% / 7%;
+  box-shadow: 0 0 0 4px #10203e, 0 0 0 6px #6887a6, 0 20px 44px #02091fbb;
+}
+.screens img:first-child { right: 6%; top: 6%; transform: rotate(8deg) }
+.screens img:last-child { left: 6%; top: 0; transform: rotate(-7deg) }
+.steps p, .launch p { font-size: 1.12rem; line-height: 1.55; color: #c4dbf7; margin-top: .9rem; text-wrap: pretty }
+.steps .kicker { margin: 0 0 .7rem; font-size: .94rem; color: #81eae7; letter-spacing: .15em; text-transform: uppercase }
+.steps bdi { white-space: nowrap; color: var(--paper) }
+.steps ol { list-style: none; padding: 0; margin: 1.8rem 0 .5rem; counter-reset: rule }
+.steps li { margin-bottom: 1.35rem; padding-left: 3.25rem; position: relative; counter-increment: rule; --label: var(--gold) }
+.steps li:nth-child(2) { --label: #d4afff }
+.steps li:nth-child(3) { --label: #80ebe5 }
+.steps li::before {
+  content: counter(rule); display: grid; place-items: center; position: absolute; left: 0; top: -.25rem;
+  border-radius: .72rem; width: 2.25rem; height: 2.25rem; font-size: 1.28rem; color: #0f2446; background: var(--label);
+}
+.steps h3 { font-size: 1.44rem; letter-spacing: -.025em; color: var(--label) }
+.steps li p { margin-top: .42rem }
+.steps strong { color: var(--paper) }
+.steps .learn { margin-left: 3.25rem; color: var(--gold) }
+.launch { padding: 3rem 0 5rem; text-align: center; border-top: 1px solid var(--line) }
+.launch img { margin: 0 auto 1.4rem; transform: rotate(7deg); filter: drop-shadow(0 4px 12px #0005) }
+.launch p { max-width: 36em; margin-inline: auto; text-wrap: balance }
+.store {
+  width: fit-content; margin: 1.7rem auto 0; gap: .7rem; border-radius: 1rem; background: #010818;
+  border: 1px solid #89a9d1; padding: .7rem 1.3rem; text-align: left; font: 500 .85rem/1.2 system-ui, sans-serif;
+}
+.store svg { width: 2rem; stroke: currentColor; fill: none; stroke-width: 2.3; stroke-linecap: round }
+.store strong { display: block; font-size: 1.5rem; letter-spacing: -.025em }
+.store:hover { border-color: var(--gold) }
+
+/* Support and privacy */
+.interior::after { opacity: .28 }
+.article { max-width: 46rem; padding: clamp(2.4rem, 5vw, 5rem) 0 4.5rem; overflow-wrap: anywhere }
+.article h1 { font-size: clamp(2.65rem, 6vw, 4.7rem); margin-bottom: 1.5rem; color: var(--gold); text-shadow: 0 .05em #07183f }
+.article h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); margin: 2.2rem 0 .85rem; letter-spacing: -.03em; line-height: 1.2 }
+.article h3 { margin: 1.5rem 0 .8rem; font-size: 1.3rem }
+.article p, .article li, .article details { margin: .9rem 0; font: 450 1.1rem/1.68 system-ui, sans-serif; color: var(--ice) }
+.article strong { color: var(--paper) }
+.article ul { padding-left: 1.4rem }
+.article li::marker { color: var(--gold) }
+.article summary { font-weight: 700; cursor: pointer }
+.article a { font-weight: 620 }
+
+@media (max-width: 990px) {
+  .wrap { width: 90% }
+  .hero { grid-template-columns: 1.06fr 1fr; gap: 4% }
+  .lesson .wrap { gap: 5%; grid-template-columns: .9fr 1.1fr }
+  .steps p, .launch p { font-size: 1.05rem }
+}
+@media (max-width: 800px) {
+  .hero, .lesson .wrap { display: flex; flex-direction: column; gap: 2.25rem }
+  .intro { text-align: center; padding: .65rem 0 0 }
+  .orbit { width: 9.5rem; margin: 0 auto .7rem }
+  .intro h1 { font-size: clamp(2.7rem, 10.7vw, 4.2rem) }
+  .intro p { margin: 1.25rem auto; max-width: 25rem; font-size: 1.12rem }
+  .intro .caption { margin-top: 1.35rem; font-size: .95rem }
+  .actions { justify-content: center }
+  .preview { width: min(100%, 24.5rem) }
+  .preview iframe { height: clamp(670px, 87svh, 740px) }
+  .lesson .wrap { max-width: 33rem; gap: 3.2rem }
+  .screens { order: 1; width: min(90%, 25rem) }
+  .lesson { padding-top: 1.8rem }
+  .launch { padding-bottom: 3.8rem }
+}
+@media (max-width: 600px) {
+  .site-head, .site-foot { gap: .1rem; justify-content: center; flex-direction: column }
+  .site-head { padding-top: 1.05rem }
+  .site-foot { padding: 1.4rem 0 }
+  .brand { font-size: 1.65rem; gap: .5rem }
+  .brand img { width: 36px; height: 36px }
+  nav { gap: 1.5rem; font-size: 1rem }
+  .hero { padding-top: 0; width: min(calc(100% - 1.4rem), 28rem) }
+  .intro { padding-inline: .4rem }
+  .intro p { font-size: 1.06rem }
+  .intro .caption { font-size: .88rem }
+  .button { padding: .85em 1.2em; font-size: 1.04rem }
+  .learn { font-size: 1rem }
+  .preview { border-radius: 2rem; padding: 5px }
+  .preview iframe { border-radius: 1.7rem }
+  .steps li { padding-left: 2.75rem }
+  .steps .learn { margin-left: 2.75rem }
+  .steps h3 { font-size: 1.3rem }
+  .steps li::before { width: 2rem; height: 2rem; font-size: 1.13rem }
+  .article p, .article li { font-size: 1rem }
+}
+@media (max-width: 360px) {
+  .intro h1 { font-size: 11vw }
+  .actions { gap: 1rem }
+  .button { padding-inline: 1rem }
+  .preview { width: calc(100% + .65rem) }
+  nav { gap: 1.2rem; font-size: .94rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  .button { transition: none }
+}
